@@ -1,0 +1,64 @@
+import java.util.*;
+
+class Student {
+    int id;
+    String name;
+    double marks;
+
+    Student(int id, String name, double marks) {
+        this.id = id;
+        this.name = name;
+        this.marks = marks;
+    }
+
+    void display() {
+        System.out.println(id + " | " + name + " | " + marks);
+    }
+}
+
+public class StudentManagement {
+    static ArrayList<Student> students = new ArrayList<>();
+    static Scanner sc = new Scanner(System.in);
+
+    public static void main(String[] args) {
+        while (true) {
+            System.out.println("\n1. Add  2. View  3. Delete  4. Exit");
+            int choice = sc.nextInt();
+
+            switch (choice) {
+                case 1 -> addStudent();
+                case 2 -> viewStudents();
+                case 3 -> deleteStudent();
+                case 4 -> System.exit(0);
+                default -> System.out.println("Invalid choice");
+            }
+        }
+    }
+
+    static void addStudent() {
+        System.out.print("Enter ID: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+
+        System.out.print("Enter Name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter Marks: ");
+        double marks = sc.nextDouble();
+
+        students.add(new Student(id, name, marks));
+    }
+
+    static void viewStudents() {
+        for (Student s : students) {
+            s.display();
+        }
+    }
+
+    static void deleteStudent() {
+        System.out.print("Enter ID to delete: ");
+        int id = sc.nextInt();
+
+        students.removeIf(s -> s.id == id);
+    }
+}
